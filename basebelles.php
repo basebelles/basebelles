@@ -45,6 +45,9 @@ class Basebelles {
 		add_action( 'admin_menu', array( $this, 'set_guardians_menu_icon' ), 99 );
 		add_filter( 'render_block_data', array( $this, 'sanitize_acf_block_nulls' ) );
 		add_action( 'wp_footer', array( $this, 'render_transactions_panel' ) );
+
+		// Core Disables
+		add_filter( 'wp_enable_random_content_redirect', '__return_false' );
 	}
 
 	/**
